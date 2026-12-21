@@ -3,6 +3,7 @@
 # Python
 # ==============================
 __pycache__/
+**/__pycache__/
 *.py[cod]
 *$py.class
 *.so
@@ -11,10 +12,16 @@ __pycache__/
 build/
 dist/
 wheels/
+
+# ==============================
+# Python Tools & Testing
+# ==============================
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .pyright/
+.coverage
+htmlcov/
 
 # ==============================
 # Virtual Environments
@@ -43,7 +50,6 @@ credentials.json
 # ==============================
 # Machine Learning
 # ==============================
-# Training checkpoints
 checkpoints/
 runs/
 wandb/
@@ -52,14 +58,16 @@ lightning_logs/
 tensorboard/
 *.ckpt
 
-# Experiment outputs
+# ==============================
+# Experiment Outputs & Logs
+# ==============================
 outputs/
 experiments/
 training_logs/
 logs/
 
 # ==============================
-# Dataset (Large Files)
+# Datasets
 # ==============================
 data/raw/
 data/processed/
@@ -68,7 +76,7 @@ dataset/
 *.tfrecord
 
 # ==============================
-# Captured Images
+# Captured Images & Uploads
 # ==============================
 images/captured_image.jpg
 images/captured/
@@ -77,10 +85,8 @@ temp/
 tmp/
 
 # ==============================
-# Model Conversion / Export
+# Temporary Model Exports
 # ==============================
-# Keep intentional deployment models
-# Ignore temporary exports only
 *.onnx.tmp
 
 # ==============================
@@ -93,14 +99,14 @@ tmp/
 *~
 
 # ==============================
-# OS Files
+# Operating System
 # ==============================
 .DS_Store
 Thumbs.db
 desktop.ini
 
 # ==============================
-# Arduino
+# Arduino Build Artifacts
 # ==============================
 *.hex
 *.elf
