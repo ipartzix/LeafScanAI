@@ -1,0 +1,115 @@
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+wheels/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+
+# ==============================
+# Virtual Environments
+# ==============================
+.venv/
+venv/
+env/
+ENV/
+
+# ==============================
+# Environment & Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials.json
+
+# ==============================
+# Jupyter Notebook
+# ==============================
+.ipynb_checkpoints/
+
+# ==============================
+# Machine Learning
+# ==============================
+# Training checkpoints
+checkpoints/
+runs/
+wandb/
+mlruns/
+lightning_logs/
+tensorboard/
+*.ckpt
+
+# Experiment outputs
+outputs/
+experiments/
+training_logs/
+logs/
+
+# ==============================
+# Dataset (Large Files)
+# ==============================
+data/raw/
+data/processed/
+datasets/
+dataset/
+*.tfrecord
+
+# ==============================
+# Captured Images
+# ==============================
+images/captured_image.jpg
+images/captured/
+uploads/
+temp/
+tmp/
+
+# ==============================
+# Model Conversion / Export
+# ==============================
+# Keep intentional deployment models
+# Ignore temporary exports only
+*.onnx.tmp
+
+# ==============================
+# IDE & Editors
+# ==============================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ==============================
+# OS Files
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Arduino
+# ==============================
+*.hex
+*.elf
+*.bin
+*.o
+*.d
+
+# ==============================
+# Application Cache
+# ==============================
+.cache/
+.streamlit/secrets.toml
