@@ -20,837 +20,161 @@ The model classifies the image into one of the supported crop disease categories
 
 The project focuses specifically on **computer vision and deep learning for crop disease classification**. The previous IoT hardware and environmental sensor components have been removed from the current version of the project.
 
-### Current Pipeline
+## Features
+
+- Upload an existing leaf image or capture one using a webcam.
+- Preprocess images for model inference.
+- Predict crop disease classes and confidence scores.
+- Maintain versioned model checkpoints.
+- Designed for future comparison and selection of multiple deep-learning models.
+
+## Tech Stack
+
+- Python
+- PyTorch
+- TorchVision
+- OpenCV
+- scikit-learn
+- uv
+
+## Supported Crops
+
+Corn, Potato, Rice, Tomato, and Wheat — 19 classification classes.
+
+## Model Architecture
+
+The current trained models use **EfficientNet-B0**.
+
+| Model version | Architecture | Checkpoint |
+|---|---|---|
+| Version 1 | EfficientNet-B0 | `models/version_1/` |
+| Version 2 | EfficientNet-B0 | `models/version_2/` |
+
+### Multi-Model Direction
+
+The project is designed to expand beyond a single architecture.
+
+Potential future models:
+- EfficientNet-B0
+- ResNet
+- MobileNet
+
+A model selection and loading layer will allow the application to load the selected architecture and its corresponding checkpoint. This will also make model comparison easier.
+
+*These additional architectures are planned, not yet implemented.*
+
+## Project Structure
 
 ```text
-Leaf Image
-    │
-    ▼
+LeafScanAI/
+├── data/
+├── docs/
+│   ├── v1/
+│   └── v2/
+├── images/
+├── models/
+│   ├── version_1/
+│   └── version_2/
+├── notebooks/
+├── src/
+│   ├── input/
+│   │   ├── camera.py
+│   │   └── file_picker.py
+│   ├── config.py
+│   ├── main.py
+│   ├── model_loader.py
+│   ├── postprocess.py
+│   ├── predictor.py
+│   └── preprocess.py
+├── pyproject.toml
+├── uv.lock
+└── README.md
+```
+
+## Application Workflow
+
+```text
 Image Input
     │
-    ├── Existing Image
-    │
-    └── Webcam Capture
-    │
-    ▼
-Image Preprocessing
-    │
-    ▼
-EfficientNet-B0
-    │
-    ▼
-Disease Classification
-    │
-    ▼
-Prediction + Confidence
-    │
-    ▼
-Result Display
-```
-
----
-
-# Objectives
-
-* Detect crop diseases from leaf images
-* Classify crop diseases using deep learning
-* Provide prediction confidence
-* Build a modular image-classification pipeline
-* Support both existing image files and webcam input
-* Develop a practical AI-based crop health analysis system
-* Apply computer vision and deep learning techniques to agricultural problems
-
----
-
-# Key Features
-
-## AI-Based Disease Detection
-
-* Deep-learning-based image classification
-* EfficientNet-B0 architecture
-* Multiple crop and disease classes
-* Healthy and diseased crop classification
-* Prediction confidence score
-
-## Image Input
-
-The system supports two image-input methods:
-
-### Existing Image
-
-Users can select an image already stored on their computer.
-
-```text
-File Explorer
-      │
-      ▼
-Select Leaf Image
-      │
-      ▼
-Image Path
-```
-
-### Webcam
-
-Users can capture a new crop-leaf image using a webcam.
-
-```text
-Webcam
-   │
-   ▼
-Live Preview
-   │
-   ▼
-Capture Image
-   │
-   ▼
-Save Image
-   │
-   ▼
-Prediction
-```
-
-## Image Processing
-
-* Image loading
-* Resizing
-* Tensor conversion
-* Normalization
-* Training-time data augmentation
-* Model-ready preprocessing
-
-## Prediction
-
-The system provides:
-
-* Predicted crop/disease class
-* Confidence score
-* Classification result
-
----
-
-# Tech Stack
-
-## Programming Language
-
-* Python 3.11
-
-## Deep Learning
-
-* PyTorch
-* TorchVision
-* EfficientNet-B0
-* Convolutional Neural Networks
-
-## Computer Vision
-
-* OpenCV
-* Pillow
-
-## Machine Learning Utilities
-
-* NumPy
-* Pandas
-* Scikit-Learn
-* Matplotlib
-* Seaborn
-
-## Application
-
-* Python-based local application
-* Modular inference pipeline
-
----
-
-# AI Model
-
-## EfficientNet-B0
-
-The project uses **EfficientNet-B0** as the primary image classification model.
-
-EfficientNet-B0 provides a good balance between:
-
-* Model size
-* Computational cost
-* Classification performance
-* Inference efficiency
-
-The model is trained to classify crop leaf images into the supported disease categories.
-
-### Input
-
-```text
-RGB Leaf Image
-```
-
-The image is transformed into a normalized PyTorch tensor suitable for the model.
-
-### Model Input Shape
-
-```text
-(3, 224, 224)
-```
-
-### Output
-
-```text
-Predicted Class
-+
-Confidence Score
-```
-
----
-
-# Dataset Information
-
-The deep-learning model is trained using a custom crop disease image dataset created by combining and cleaning images from publicly available datasets.
-
-## Original Data Sources
-
-### PlantVillage Dataset
-
-Dataset repository:
-
-https://github.com/spMohanty/PlantVillage-Dataset
-
-### 15 Crop and 45 Disease and Healthy Dataset
-
-Mendeley Data:
-
-https://data.mendeley.com/datasets/8fr7grr73p/1
-
----
-
-# Final Dataset
-
-The final dataset contains five crop categories.
-
-| Crop         | Classes |     Images |
-| ------------ | ------: | ---------: |
-| Corn (Maize) |       6 |      6,617 |
-| Potato       |       3 |      2,988 |
-| Rice         |       3 |      3,637 |
-| Tomato       |       4 |      6,627 |
-| Wheat        |       3 |      2,820 |
-| **Total**    |  **19** | **22,689** |
-
-### Dataset Summary
-
-* **Total Crops:** 5
-* **Total Classes:** 19
-* **Total Images:** 22,689
-* **Image Format:** JPG / JPEG
-* **Dataset Size:** ~1.36 GB
-
----
-
-# Dataset Split
-
-A stratified dataset split is used to preserve class distribution across the different subsets.
-
-| Dataset    | Percentage |
-| ---------- | ---------: |
-| Training   |        70% |
-| Validation |        15% |
-| Testing    |        15% |
-
-The split is performed while maintaining the distribution of the different classes.
-
----
-
-# Image Preprocessing
-
-The training pipeline applies image transformations dynamically using **PyTorch TorchVision**.
-
-The training transformation pipeline includes:
-
-* Image resizing/cropping
-* Random horizontal flipping
-* Random rotation
-* Tensor conversion
-* Image normalization
-
-The resulting image is converted into a normalized `float32` PyTorch tensor with the required model input dimensions.
-
-### Training Pipeline
-
-```text
-Raw JPG/JPEG RGB Image
+    ├── File Picker
+    └── Camera
           │
           ▼
-Random Crop / Resize
+        main.py
           │
           ▼
-Random Horizontal Flip
+     preprocess.py
           │
           ▼
-Random Rotation
+    model_loader.py
           │
           ▼
-To Tensor
+      predictor.py
           │
           ▼
-Normalization
+    postprocess.py
           │
           ▼
-Tensor (3, 224, 224)
-          │
-          ▼
-EfficientNet-B0
+    Prediction Result
 ```
 
-Validation and testing use deterministic preprocessing without training-time random augmentation.
+The input modules provide an image path to the shared inference pipeline. The model loader will manage the selected model architecture and checkpoint. <FileCite ref_id="turn6file0" />
 
----
+## Setup
 
-# System Architecture
-
-```text
-                         User
-                           │
-                           ▼
-                    Image Input Layer
-                           │
-              ┌────────────┴────────────┐
-              │                         │
-              ▼                         ▼
-       Existing Image              Webcam
-              │                         │
-              └────────────┬────────────┘
-                           │
-                           ▼
-                    Image Path
-                           │
-                           ▼
-                  Image Preprocessing
-                           │
-                           ▼
-                  PyTorch Tensor
-                    (3, 224, 224)
-                           │
-                           ▼
-                    EfficientNet-B0
-                           │
-                           ▼
-                  Class Probabilities
-                           │
-                           ▼
-                Post-processing
-                           │
-                           ▼
-             Prediction + Confidence
-                           │
-                           ▼
-                    Result Display
-```
-
----
-
-# Project Workflow
-
-```text
-Start
-  │
-  ▼
-Choose Input Method
-  │
-  ├───────────────┐
-  │               │
-  ▼               ▼
-Select Image    Open Webcam
-  │               │
-  │               ▼
-  │          Capture Image
-  │               │
-  └───────┬───────┘
-          │
-          ▼
-      Image Path
-          │
-          ▼
- Image Preprocessing
-          │
-          ▼
-   EfficientNet-B0
-          │
-          ▼
-  Disease Prediction
-          │
-          ▼
- Confidence Score
-          │
-          ▼
-   Display Result
-          │
-          ▼
-         End
-```
-
----
-
-# Project Structure
-
-```text
-CropDiseaseAI/
-│
-├── datasets/
-│   └── image_dataset/
-│       └── README.md
-│
-├── notebooks/
-│   ├── 01_image_data_EDA.ipynb
-│   └── 02_image_model_training.ipynb
-│
-├── src/
-│   ├── main.py
-│   ├── config.py
-│   ├── file_picker.py
-│   ├── camera.py
-│   ├── preprocess.py
-│   ├── predictor.py
-│   └── postprocess.py
-│
-├── models/
-│   └── cnn/
-│       ├── efficientnet_b0_best.pth
-│       └── class_names.json
-│
-├── docs/
-│   ├── architecture.png
-│   ├── workflow.png
-│   ├── dataset_description.md
-│   ├── classification_report.txt
-│   ├── confusion_matrix.png
-│   ├── draw.tldr
-│   └── screenshots/
-│
-├── images/
-│   └── captured_image.jpg
-│
-├── tests/
-│   └── test_cnn.py
-│
-├── environment.yml
-├── requirements.txt
-├── README.md
-├── LICENSE
-└── .gitignore
-```
-
----
-
-# Module Responsibilities
-
-The application follows a modular pipeline where each component has a specific responsibility.
-
-## `config.py`
-
-Stores project configuration values such as:
-
-* Model path
-* Class names path
-* Image size
-* Device
-* Normalization values
-* Prediction settings
-
-It does not perform the prediction itself.
-
----
-
-## `file_picker.py`
-
-Allows the user to select an existing image from the computer.
-
-```text
-File Explorer
-      │
-      ▼
-Select Image
-      │
-      ▼
-Return Image Path
-```
-
-The module only handles image selection.
-
----
-
-## `camera.py`
-
-Handles webcam-based image capture.
-
-```text
-Webcam
-   │
-   ▼
-Live Preview
-   │
-   ▼
-Capture
-   │
-   ├── Save
-   ├── Retake
-   └── Cancel
-```
-
-The module returns the path of the captured image.
-
----
-
-## `preprocess.py`
-
-Responsible for preparing the selected image for the model.
-
-```text
-Image
-  │
-  ▼
-Resize
-  │
-  ▼
-Tensor Conversion
-  │
-  ▼
-Normalization
-  │
-  ▼
-Model Input
-```
-
----
-
-## `predictor.py`
-
-Responsible for:
-
-* Loading the trained model
-* Running inference
-* Generating class probabilities
-* Obtaining the predicted class
-
----
-
-## `postprocess.py`
-
-Responsible for converting the raw model output into a user-readable result.
-
-```text
-Model Output
-     │
-     ▼
-Predicted Class
-     │
-     ▼
-Confidence
-     │
-     ▼
-Readable Result
-```
-
----
-
-## `main.py`
-
-Acts as the main application pipeline.
-
-```text
-Input
-  ↓
-Image Selection / Camera
-  ↓
-Preprocessing
-  ↓
-Prediction
-  ↓
-Post-processing
-  ↓
-Result
-```
-
-The modular design allows both file-based and webcam-based inputs to use the same downstream prediction pipeline.
-
----
-
-# Getting Started
-
-## Prerequisites
-
-Install one of the following:
-
-* **Miniconda** — Recommended
-* **Anaconda**
-
-Miniconda is recommended because it provides a lightweight Conda installation without unnecessary packages.
-
----
-
-# Clone the Repository
+Install dependencies using [uv](https://docs.astral.sh/uv/):
 
 ```bash
-git clone https://github.com/ipartzix/CropDiseaseAI.git
-cd CropDiseaseAI
+uv sync
 ```
 
----
-
-# Create the Conda Environment
-
-The project provides an `environment.yml` file containing the required dependencies.
+Run the application:
 
 ```bash
-conda env create -f environment.yml
+uv run python -m src.main
 ```
 
-The environment installs the required packages, including:
+## Experimentation and Evaluation
 
-* Python
-* PyTorch
-* TorchVision
-* NumPy
-* Pillow
-* OpenCV
-* Other project dependencies
+Training notebooks and evaluation reports are maintained separately:
 
----
+- `notebooks/` — Dataset analysis and model training.
+- `docs/v1/` — Version 1 evaluation results.
+- `docs/v2/` — Version 2 evaluation results.
+- `models/` — Saved model checkpoints and class mappings.
 
-# Activate the Environment
+## Development Roadmap
 
-```bash
-conda activate CropDisease_AI
-```
+- [x] Dataset preparation and analysis
+- [x] EfficientNet-B0 training experiments
+- [x] Versioned model checkpoints
+- [x] Classification reports and confusion matrices
+- [ ] Verify and complete the modular inference pipeline
+- [ ] Add multiple model architectures
+- [ ] Implement model selection and comparison
+- [ ] Add automated tests
+- [ ] Explore ONNX-based inference optimization
+- [ ] Build a deployment interface
 
----
+## Project Scope
 
-# Run the Application
+LeafScanAI focuses on developing an efficient, offline-capable crop leaf disease classification system using deep learning.
 
-From the project root directory:
+The project aims to build a modular inference pipeline that can process leaf images locally without depending on cloud-based prediction services.
 
-```bash
-python -m src.main
-```
+### Key Objectives
 
-The application will start the image classification workflow.
+- **Offline Inference:** Run disease predictions locally without requiring an internet connection.
+- **Multiple Model Support:** Experiment with architectures such as EfficientNet-B0, ResNet, and MobileNet.
+- **Model Optimization:** Evaluate model accuracy, size, inference latency, and memory consumption.
+- **Image Input:** Support existing image selection and webcam-based image capture.
+- **Prediction Results:** Display predicted disease classes and confidence scores.
+- **Deployment Readiness:** Explore lightweight model formats such as ONNX for future deployment on resource-constrained devices.
 
-You can then provide an image through the supported input method.
+The long-term vision is to make LeafScanAI suitable for offline use on mobile and other edge devices. Native mobile application development is outside the current implementation scope.
 
----
+## Author
 
-# Deactivate the Environment
+**Partha Paul**
 
-After finishing:
-
-```bash
-conda deactivate
-```
-
----
-
-# Model Files
-
-The trained model is stored under:
-
-```text
-models/
-└── cnn/
-    ├── efficientnet_b0_best.pth
-    └── class_names.json
-```
-
-### `efficientnet_b0_best.pth`
-
-Contains the trained EfficientNet-B0 model weights.
-
-### `class_names.json`
-
-Contains the class-name mapping required to convert model output indices into disease labels.
-
----
-
-# Model Inference
-
-The inference pipeline follows:
-
-```text
-Input Image
-     │
-     ▼
-Load Image
-     │
-     ▼
-Preprocess
-     │
-     ▼
-Convert to Tensor
-     │
-     ▼
-Load EfficientNet-B0
-     │
-     ▼
-Run Inference
-     │
-     ▼
-Softmax Probabilities
-     │
-     ▼
-Select Predicted Class
-     │
-     ▼
-Calculate Confidence
-     │
-     ▼
-Display Result
-```
-
----
-
-The project is now focused on:
-
-> **Deep-learning-based crop disease detection from leaf images.**
-
----
-
-# Future Improvements
-
-Potential future improvements include:
-
-* Mobile application
-* Cloud deployment
-* REST API
-* Real-time camera inference
-* Model optimization
-* ONNX deployment
-* Edge-device deployment
-* Additional crop classes
-* Additional disease classes
-* Explainable AI using Grad-CAM
-* Multilingual prediction results
-* Disease treatment recommendations
-* Model performance monitoring
-
----
-
-# Expected Outcomes
-
-The system is designed to provide:
-
-* Automated crop disease classification
-* Fast image-based prediction
-* Prediction confidence
-* A modular deep-learning pipeline
-* Practical computer-vision application for agriculture
-
----
-
-# References
-
-### PlantVillage Dataset
-
-https://github.com/spMohanty/PlantVillage-Dataset
-
-### 15 Crop and 45 Disease and Healthy Dataset
-
-https://data.mendeley.com/datasets/8fr7grr73p/1
-
----
-
-# Support
-
-If you find this project useful, consider giving the repository a ⭐ on GitHub.
-
----
-
-# License
-
-This project is developed for **academic and research purposes**.
-
-The datasets used in this project belong to their respective owners and are used according to their respective terms and licenses.
-
----
-
-# Contributors
-
-<div align="center">
-
-<table>
-<tr>
-<td align="center" width="50%">
-
-### Biswajit Sarkar
-
-<a href="https://github.com/biswajit-sarkar-007">
-<img src="https://img.shields.io/badge/GitHub-Profile-black?style=for-the-badge&logo=github" alt="GitHub">
-</a>
-
-<a href="https://www.linkedin.com/in/biswajit007">
-<img src="https://img.shields.io/badge/LinkedIn-Profile-blue?style=for-the-badge&logo=linkedin" alt="LinkedIn">
-</a>
-
-<br><br>
-
-Developed the **Web Application** and designed the responsive **User Interface (UI)**.
-
-Implemented the frontend using modern web development practices.
-
-Integrated the frontend with the backend and deep-learning prediction pipeline.
-
-Ensured seamless interaction between the user interface and the image classification system.
-
-</td>
-
-<td align="center" width="50%">
-
-### Partha Paul
-
-<a href="https://github.com/ipartzix">
-<img src="https://img.shields.io/badge/GitHub-Profile-black?style=for-the-badge&logo=github" alt="GitHub">
-</a>
-
-<a href="https://www.linkedin.com/in/ipartzix">
-<img src="https://img.shields.io/badge/LinkedIn-Profile-blue?style=for-the-badge&logo=linkedin" alt="LinkedIn">
-</a>
-
-<br><br>
-
-Designed and developed the **Deep Learning** module.
-
-Built and trained the **EfficientNet-B0** model for crop disease image classification.
-
-Performed image preprocessing, data augmentation, model training, validation, and performance evaluation.
-
-Integrated the trained model into the application for inference and prediction.
-
-Designed and implemented the **main source pipeline**, connecting image input, preprocessing, model inference, and result generation.
-
-</td>
-</tr>
-</table>
-
-</div>
-
-
-* Designed and developed the **Deep Learning** module.
-* Built and trained an **EfficientNet-B0** model for crop disease image classification.
-* Performed image preprocessing and data augmentation.
-* Conducted model training, validation, and performance evaluation.
-* Integrated the trained model into the application for inference and prediction.
-* Designed and implemented the **main source pipeline**, connecting image input, preprocessing, model inference, and result generation.
-
-   </td>
-  </tr>
-
-</table>
-
----
-
-# Project Status
-
-**Current Focus:** Deep Learning-based crop disease image classification
-
-**Model:** EfficientNet-B0
-
-**Framework:** PyTorch
-
-**Input:** Crop leaf image
-
-**Output:** Crop disease class + prediction confidence
+GitHub: [@ipartzix](https://github.com/ipartzix)
