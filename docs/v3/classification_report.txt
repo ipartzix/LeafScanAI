@@ -1,0 +1,25 @@
+                                            precision    recall  f1-score   support
+
+                Corn_(Maize)___Common_Rust     1.0000    1.0000    1.0000       179
+Corn_(Maize)___Gray_Leaf_Spot_(Cercospora)     0.9559    0.8442    0.8966        77
+                    Corn_(Maize)___Healthy     1.0000    1.0000    1.0000       175
+                  Corn_(Maize)___Leaf_Spot     0.9577    0.9577    0.9577       189
+         Corn_(Maize)___Maize_Streak_Virus     0.9276    0.9338    0.9307       151
+       Corn_(Maize)___Northern_Leaf_Blight     0.9236    0.9797    0.9508       148
+                     Potato___Early_Blight     1.0000    1.0000    1.0000       150
+                          Potato___Healthy     0.9931    1.0000    0.9965       144
+                      Potato___Late_Blight     0.9933    0.9933    0.9933       150
+                         Rice___Brown_Spot     0.8095    0.1848    0.3009        92
+                            Rice___Healthy     0.8710    0.9774    0.9211       221
+                         Rice___Leaf_Blast     0.6845    0.8951    0.7758       143
+                   Tomato___Bacterial_Spot     1.0000    1.0000    1.0000       319
+                     Tomato___Early_Blight     0.9933    0.9933    0.9933       150
+                          Tomato___Healthy     0.9958    1.0000    0.9979       238
+                      Tomato___Late_Blight     0.9965    0.9895    0.9930       285
+                        Wheat___Brown_Rust     0.9921    0.9767    0.9844       129
+                           Wheat___Healthy     0.9939    1.0000    0.9969       162
+                       Wheat___Yellow_Rust     1.0000    1.0000    1.0000       132
+
+                                  accuracy                         0.9579      3234
+                                 macro avg     0.9520    0.9329    0.9310      3234
+                              weighted avg     0.9592    0.9579    0.9521      3234
